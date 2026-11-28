@@ -1,6 +1,29 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { ContentPage } from '@/components/content/content-page'
-export const metadata:Metadata={title:'Signage Guides & Blog | Alibaba Signs',description:'Discover expert signage tips, custom sign ideas, banner printing solutions, business branding advice, and the latest signage trends in Perth. Learn how Alibaba Signs helps businesses stand out.'}
-const posts=[{title:'Vinyl or mesh: choosing the right outdoor banner',summary:'A practical comparison of visibility, wind exposure, mounting location, and expected lifespan.'},{title:'Five checks before sending artwork to print',summary:'Review dimensions, bleed, image resolution, colour expectations, and important safe areas.'},{title:'Planning event signage that people can read',summary:'Use viewing distance, contrast, hierarchy, and placement to make information easy to scan.'}]
-export default function BlogPage(){return <ContentPage eyebrow="Ideas" title="Signage guides" intro="Useful planning notes from artwork setup through installation."><div className="grid gap-5 md:grid-cols-3">{posts.map((post)=><article key={post.title} className="rounded-xl border bg-card p-6"><p className="text-xs font-bold uppercase tracking-wider text-primary">Guide</p><h2 className="mt-3 text-xl font-bold">{post.title}</h2><p className="mt-3 text-sm text-muted-foreground">{post.summary}</p><Link href="/contact" className="mt-5 inline-block text-sm font-bold text-primary">Ask us about your project</Link></article>)}</div></ContentPage>}
+import { BlogCard } from '@/components/content/blog/blog-card'
+import { blogPosts } from '@/lib/content/blog-posts'
+
+export const metadata: Metadata = {
+  title: 'Signage Guides & Blog | Alibaba Signs',
+  description:
+    'Discover expert signage tips, custom sign ideas, banner printing solutions, business branding advice, and the latest signage trends in Perth. Learn how Alibaba Signs helps businesses stand out.',
+  alternates: { canonical: '/blog' },
+}
+
+export default function BlogPage() {
+  const [featured, ...rest] = blogPosts
+  return (
+    <ContentPage
+      eyebrow="Blog"
+      title="Signage guides & ideas"
+      intro="Practical advice on banners, flags, shop front signs and promotional printing for Perth businesses, from choosing materials to understanding costs."
+    >
+      <BlogCard post={featured} featured />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {rest.map((post) => (
+          <BlogCard key={post.slug} post={post} />
+        ))}
+      </div>
+    </ContentPage>
+  )
+}
