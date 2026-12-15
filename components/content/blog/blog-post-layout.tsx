@@ -121,26 +121,78 @@ export function FaqItem({ question, children }: { question: string; children: Re
   )
 }
 
-export function BlogFigure({ src, alt }: { src: string; alt: string }) {
+export function BlogFigure({
+  src,
+  alt,
+  width,
+  height,
+  caption,
+}: {
+  src: string
+  alt: string
+  width?: number
+  height?: number
+  caption?: string
+}) {
   return (
     <figure className="not-prose my-8">
-      <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl border bg-muted">
-        <Image src={src} alt={alt} fill sizes="(min-width: 768px) 448px, 100vw" className="object-cover" />
-      </div>
-      <figcaption className="mt-2 text-center text-sm text-muted-foreground">{alt}</figcaption>
+      {width && height ? (
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes="(min-width: 1024px) 768px, 100vw"
+          className="mx-auto h-auto w-full max-w-3xl rounded-2xl border bg-muted"
+        />
+      ) : (
+        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl border bg-muted">
+          <Image src={src} alt={alt} fill sizes="(min-width: 768px) 448px, 100vw" className="object-cover" />
+        </div>
+      )}
+      {caption && <figcaption className="mt-2 text-center text-sm text-muted-foreground">{caption}</figcaption>}
     </figure>
   )
 }
 
-export function SuburbGrid({ suburbs }: { suburbs: string[] }) {
+export function BlogTable({ children }: { children: ReactNode }) {
+  return (
+    <div className="not-prose my-8 overflow-x-auto rounded-xl border">
+      <table className="w-full min-w-[560px] border-collapse text-left text-sm leading-6 [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_td]:border-t [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_th]:bg-primary/10 [&_th]:px-4 [&_th]:py-3 [&_th]:font-bold [&_th]:text-foreground [&_tbody_tr:nth-child(even)]:bg-muted/40 [&_td]:text-muted-foreground [&_td:first-child]:font-semibold [&_td:first-child]:text-foreground">
+        {children}
+      </table>
+    </div>
+  )
+}
+
+type Suburb = string | { name: string; href?: string }
+
+export function SuburbGrid({ suburbs }: { suburbs: Suburb[] }) {
   return (
     <ul className="not-prose my-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
-      {suburbs.map((s) => (
-        <li key={s} className="flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm font-medium">
-          <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />
-          {s}
-        </li>
-      ))}
+      {suburbs.map((s) => {
+        const { name, href } = typeof s === 'string' ? { name: s, href: undefined } : s
+        const inner = (
+          <>
+            <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+            {name}
+          </>
+        )
+        return (
+          <li key={name}>
+            {href ? (
+              <Link
+                href={href}
+                className="flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm font-medium transition hover:border-primary/50 hover:text-primary"
+              >
+                {inner}
+              </Link>
+            ) : (
+              <span className="flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm font-medium">{inner}</span>
+            )}
+          </li>
+        )
+      })}
     </ul>
   )
 }
