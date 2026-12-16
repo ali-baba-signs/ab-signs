@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BlogPostLayout, blogMetadata, FaqItem, BlogFigure } from '@/components/content/blog/blog-post-layout'
+import { BlogPostLayout, blogMetadata, FaqItem, BlogFigure, SuburbGrid } from '@/components/content/blog/blog-post-layout'
 
 const slug = 'custom-printed-tablecloths-in-perth'
 
@@ -58,7 +58,7 @@ export default function CustomPrintedTableclothsPage() {
       <p>A branded cloth makes your stand look complete. Match it with a pull up banner, a flag and your own <strong>sign printing</strong> so every part of the display tells the same story.</p>
       <h3>Corporate Events and Conferences</h3>
       <p>Registration desks, sponsor tables and product displays all benefit from clean, consistent branding. A printed cloth keeps your company name visible at every touchpoint, and a <Link href="/products/vinyl-banners">vinyl banner</Link> behind the table gives the area a backdrop.</p>
-      <BlogFigure src="/blog/tablecloth-corporate-events.jpg" alt="Branded tablecloth set up for a corporate event" />
+      <BlogFigure src="/blog/tablecloth-corporate-events.jpg" alt="Branded tablecloth set up for a corporate event" caption="Branded tablecloth set up for a corporate event" />
       <h3>Retail Shops and Promotional Displays</h3>
       <p>Use a printed tablecloth on promotional tables, sale displays and pop-up counters. Pair it with <strong>shop front signs Perth</strong> shoppers can see from the footpath, and the customer experience stays consistent from the street to the counter. Our <Link href="/products/custom-quote-shop-front-signs">shop front signs</Link> are made to measure and quoted individually.</p>
       <h3>Restaurants and Hospitality Businesses</h3>
@@ -71,20 +71,20 @@ export default function CustomPrintedTableclothsPage() {
       <p>Custom banners announce sales, openings, events and new services. They can be printed in the size and design you need, and they work indoors and outdoors. If you need <strong>banner printing Perth</strong> locals can rely on, start with your size, your message and where the banner will hang. You can also browse the wider banner category.</p>
       <h3>Vinyl Banners for Indoor and Outdoor Advertising</h3>
       <p><Link href="/products/vinyl-banners">Vinyl banners</Link> are printed in full colour on heavy-duty 380 gsm PVC. They are made to handle sun, rain and everyday outdoor exposure, so they suit storefronts, grand openings, sports events and fence displays. If you are searching for <strong>outdoor vinyl banners Perth</strong> wide, this is the product to start with. For events and indoor displays, our polyester <Link href="/products/fabric-banner">fabric banner</Link> is another option.</p>
-      <BlogFigure src="/blog/vinyl-banner.jpg" alt="Full-colour printed vinyl banner" />
+      <BlogFigure src="/blog/vinyl-banner.jpg" alt="Full-colour printed vinyl banner" caption="Full-colour printed vinyl banner" />
       <h3>Mesh Banners for Outdoor Displays</h3>
       <p><strong>Mesh banners</strong> are made for windy outdoor locations. Our <Link href="/products/fence-mesh-banner">fence mesh banner</Link> is printed on perforated PVC mesh, and the small perforations let wind pass through, which reduces strain on fences and scaffolding. Typical uses include construction sites, sports grounds, events and commercial storefronts. If you want <Link href="/products/fence-mesh-banner"><strong>fence mesh banners Perth</strong></Link>{' '}<Link href="/products/fence-mesh-banner"><strong>WA</strong></Link> projects can rely on, we offer preset fence sizes and custom lengths.</p>
-      <BlogFigure src="/blog/fence-mesh-banner.jpg" alt="Printed fence mesh banner on a site fence" />
+      <BlogFigure src="/blog/fence-mesh-banner.jpg" alt="Printed fence mesh banner on a site fence" caption="Printed fence mesh banner on a site fence" />
       <h3>Custom Sign Printing for Businesses</h3>
       <p>Our <strong>sign printing</strong> covers a range of products for business and promotional use. <Link href="/products/coreflute-signs">Coreflute signs</Link> are made on 5 mm corrugated plastic, come in single-sided and double-sided options, and suit outdoor display, with bulk discounts available. If you are searching for <strong>coreflute signs Perth</strong> campaigns use, they are a lightweight and practical choice. For <strong>real estate signs Perth</strong> agents need, <strong>safety signs Perth</strong> workplaces require, and other specialist signage, <Link href="/contact">contact us</Link> with your requirements and we will advise.</p>
       <h3>Custom Signs Perth – Business and Promotional Signage</h3>
       <p>If you are looking for <strong>custom signs Perth</strong> businesses can use every day, we can help with <strong>business signage</strong>, <strong>shop front signs Perth</strong> and <strong>promotional signage Perth</strong>. As a <strong>Perth sign maker</strong>, we focus on clear messaging, readable layouts and print quality. We also welcome <strong>affordable signage Perth</strong> enquiries, so tell us your budget and quantity and we will suggest what suits.</p>
       <h3>Feather Flags for Events and Advertising</h3>
       <p>A <Link href="/products/feather-flag">feather flag</Link> is tall, easy to see and quick to set up, which is why it is popular for events, shop entrances and roadside advertising. Ours stands 2.8 metres high including the pole and grass spike, and it comes with pole pieces, a ground stake and a carrying case. A cross base is available at extra cost. Our <strong>flag printing Perth</strong> service prints your logo and message in full colour.</p>
-      <BlogFigure src="/blog/feather-flag.jpg" alt="Custom printed feather flag" />
+      <BlogFigure src="/blog/feather-flag.jpg" alt="Custom printed feather flag" caption="Custom printed feather flag" />
       <h3>Teardrop Flags for Promotional Displays</h3>
       <p>A <Link href="/products/teardrop-flag">teardrop flag</Link> has a rounded shape that stands out at events and in front of your premises. It has the same 2.8 metre height and the same included accessories as the feather flag. Choose a feather flag or a teardrop flag depending on the look you prefer, or compare both in our <Link href="/products?category=flags">flags category</Link>.</p>
-      <BlogFigure src="/blog/teardrop-flag.jpg" alt="Custom printed teardrop flag" />
+      <BlogFigure src="/blog/teardrop-flag.jpg" alt="Custom printed teardrop flag" caption="Custom printed teardrop flag" />
       <h2>Design Your Own Custom Tablecloths and Promotional Products</h2>
       <h3>Use Our Online Design Editor</h3>
       <p>Our design editor lets you create artwork in your browser. You choose a product and size, pick a template or start blank, add text, logos and graphics, then save your draft and continue to order. You do not need professional design software.</p>
@@ -152,6 +152,8 @@ export default function CustomPrintedTableclothsPage() {
         <FaqItem question="Do you provide custom sign printing in Perth?">Yes. We offer <strong>sign printing</strong>, including <Link href="/products/coreflute-signs">coreflute signs</Link> and made-to-measure <Link href="/products/custom-quote-shop-front-signs">shop front signs</Link>. For other signage, <Link href="/contact">send us an enquiry</Link>.</FaqItem>
         <FaqItem question="Do you service Southern River, Canning Vale and surrounding suburbs?">Yes. We are based in Southern River and welcome orders from Canning Vale, Bibra Lake, Jandakot, Gosnells, Armadale and nearby suburbs.</FaqItem>
       </div>
+      <p>Find signage services by location:</p>
+      <SuburbGrid suburbs={[{ name: "Southern River", href: "/blog/best-signage-company-southern-river-wa" }, { name: "Canning Vale", href: "/blog/best-signage-company-canning-vale-wa" }, { name: "Jandakot", href: "/blog/best-signage-company-jandakot-wa" }, { name: "Forrestdale", href: "/blog/best-signage-company-forrestdale-wa" }, { name: "Maddington", href: "/blog/best-signage-company-maddington-wa" }, { name: "Cannington", href: "/blog/best-signage-company-cannington-wa" }, { name: "Gosnells", href: "/blog/best-signage-company-gosnells-wa" }, { name: "Piara Waters", href: "/blog/best-signage-company-piara-waters-wa" }, { name: "Harrisdale", href: "/blog/best-signage-company-harrisdale-wa" }, { name: "Armadale", href: "/blog/best-signage-company-armadale-wa" }, { name: "Kelmscott", href: "/blog/best-signage-company-kelmscott-wa" }]} />
     </BlogPostLayout>
   )
 }

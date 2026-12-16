@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ContentPage } from '@/components/content/content-page'
 import { BlogCard } from '@/components/content/blog/blog-card'
-import { blogPosts } from '@/lib/content/blog-posts'
+import { guidePosts, locationPosts } from '@/lib/content/blog-posts'
 
 export const metadata: Metadata = {
   title: 'Signage Guides & Blog | Alibaba Signs',
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 export default function BlogPage() {
-  const [featured, ...rest] = blogPosts
+  const [featured, ...rest] = guidePosts
   return (
     <ContentPage
       eyebrow="Blog"
@@ -24,6 +24,19 @@ export default function BlogPage() {
           <BlogCard key={post.slug} post={post} />
         ))}
       </div>
+
+      <section id="signage-by-suburb" className="scroll-mt-24 border-t pt-12">
+        <p className="text-sm font-black uppercase tracking-widest text-primary">Local guides</p>
+        <h2 className="mt-2 text-3xl font-black">Signage by suburb</h2>
+        <p className="mt-3 max-w-3xl text-muted-foreground">
+          Local signage advice for businesses across Perth&apos;s southern and south-eastern suburbs.
+        </p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {locationPosts.map((post) => (
+            <BlogCard key={post.slug} post={post} />
+          ))}
+        </div>
+      </section>
     </ContentPage>
   )
 }
